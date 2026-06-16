@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buckman · AI Marketing Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#1D9E75;--teal-light:#E1F5EE;--teal-dark:#085041;
+  --blue:#185FA5;--blue-light:#E6F1FB;--blue-dark:#0C447C;
+  --amber:#BA7517;--amber-light:#FAEEDA;--amber-dark:#633806;
+  --purple:#534AB7;--purple-light:#EEEDFE;--purple-dark:#3C3489;
+  --coral:#993C1D;--coral-light:#FAECE7;--coral-dark:#712B13;
+  --green:#3B6D11;--green-light:#EAF3DE;--green-dark:#27500A;
+  --gray-50:#F8F8F7;--gray-100:#F1EFE8;--gray-200:#D3D1C7;
+  --gray-600:#5F5E5A;--gray-800:#2C2C2A;
+  --text:#1a1a18;--text-muted:#5F5E5A;--text-faint:#9E9C95;
+  --border:#E2E0D8;--border-light:#EEECE6;
+  --radius:10px;--radius-lg:14px;--radius-xl:20px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:#F5F4F0;color:var(--text);min-height:100vh}
+
+/* ── HERO ── */
+.site-hero{
+  background:linear-gradient(135deg,#0a1628 0%,#0d2240 50%,#0a1628 100%);
+  padding:56px 40px 48px;
+  position:relative;overflow:hidden;
+}
+.site-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(29,158,117,0.18) 0%,transparent 70%),
+             radial-gradient(ellipse 50% 40% at 20% 80%,rgba(24,95,165,0.14) 0%,transparent 60%);
+}
+.hero-inner{position:relative;z-index:1;max-width:900px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#1D9E75;background:rgba(29,158,117,0.12);border:1px solid rgba(29,158,117,0.25);border-radius:999px;padding:5px 14px;margin-bottom:20px}
+.site-hero h1{font-size:42px;font-weight:600;line-height:1.18;color:#fff;margin-bottom:14px;letter-spacing:-.02em}
+.site-hero h1 span{color:#1D9E75}
+.site-hero .subtitle{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.65;max-width:560px;margin-bottom:28px}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.hero-stat .num{font-size:24px;font-weight:600;color:#fff;line-height:1}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px}
+.hero-divider{width:1px;background:rgba(255,255,255,0.12);align-self:stretch}
+
+/* ── AGENT NAV ── */
+.agent-nav{
+  background:#fff;
+  border-bottom:1px solid var(--border-light);
+  padding:0 32px;
+  display:flex;gap:4px;overflow-x:auto;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 8px rgba(0,0,0,0.04);
+}
+.anav-btn{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:500;
+  color:var(--text-muted);
+  padding:14px 16px;
+  border:none;background:none;cursor:pointer;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .15s;
+  margin-bottom:-1px;
+}
+.anav-btn i{font-size:15px}
+.anav-btn:hover{color:var(--text)}
+.anav-btn.on{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── MAIN LAYOUT ── */
+.main{max-width:900px;margin:0 auto;padding:32px 32px 64px}
+.apanel{display:none}.apanel.on{display:block}
+
+/* ── AGENT HERO CARD ── */
+.agent-hero{
+  display:grid;grid-template-columns:auto 1fr;gap:0;
+  background:#fff;border:1px solid var(--border-light);
+  border-radius:var(--radius-xl);overflow:hidden;
+  margin-bottom:24px;
+}
+.agent-hero-sidebar{
+  width:72px;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;padding:24px 0 20px;gap:16px;
+}
+.hero-icon-lg{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.agent-hero-body{padding:24px 24px 20px;border-left:1px solid var(--border-light)}
+.agent-title-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.agent-title-row h2{font-size:18px;font-weight:600;color:var(--text)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+.agent-desc{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:14px;max-width:600px}
+.badge-row{display:flex;gap:7px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+
+/* ── SECTION LABEL ── */
+.sl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin:24px 0 12px}
+
+/* ── TASK LIST ── */
+.task-list{list-style:none}
+.task-item{
+  display:grid;grid-template-columns:32px 1fr;gap:0;
+  padding:14px 0;border-bottom:1px solid var(--border-light);
+  align-items:flex-start;
+}
+.task-item:last-child{border-bottom:none}
+.task-num-col{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;color:#fff;flex-shrink:0;margin-top:2px;
+}
+.task-body{padding-left:14px}
+.task-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.task-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:5px}
+.task-trigger{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;color:var(--text-faint);
+  font-family:'DM Mono',monospace;
+  background:var(--gray-100);border-radius:5px;padding:3px 8px;
+}
+
+/* ── TOOLS GRID ── */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:4px}
+.tool-card{
+  background:var(--gray-50);border:1px solid var(--border-light);
+  border-radius:var(--radius);padding:12px 14px;
+  transition:border-color .15s;
+}
+.tool-card:hover{border-color:var(--gray-200)}
+.tool-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.tool-role{font-size:11px;color:var(--text-muted);line-height:1.4;margin-bottom:8px}
+.tool-link{font-size:11px;color:var(--blue);text-decoration:none;display:flex;align-items:center;gap:3px}
+.tool-link:hover{text-decoration:underline}
+
+/* ── KPI ROW ── */
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi-box{
+  background:#fff;border:1px solid var(--border-light);
+  border-radius:var(--radius);padding:14px 16px;
+  position:relative;overflow:hidden;
+}
+.kpi-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:3px 3px 0 0;
+}
+.kpi-label{font-size:11px;color:var(--text-faint);margin-bottom:6px;font-weight:500}
+.kpi-val{font-size:22px;font-weight:600;color:var(--text);line-height:1;margin-bottom:4px}
+.kpi-note{font-size:11px;color:var(--text-muted)}
+
+/* ── HUMAN CHECKPOINT ── */
+.human-box{
+  background:#FFFBF0;border:1px solid #F5E0A0;
+  border-radius:var(--radius);padding:12px 16px;
+  display:flex;gap:12px;align-items:flex-start;margin-top:20px;
+}
+.human-box i{font-size:18px;color:#BA7517;flex-shrink:0;margin-top:1px}
+.human-box p{font-size:13px;color:#633806;line-height:1.6}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border-light);margin:20px 0}
+
+/* ── FLOW STEPS (alternative layout unused but kept) ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){
+  .site-hero{padding:36px 20px 32px}
+  .site-hero h1{font-size:28px}
+  .hero-stats{gap:20px}
+  .agent-nav{padding:0 16px}
+  .main{padding:20px 16px 48px}
+  .agent-hero{grid-template-columns:1fr}
+  .agent-hero-sidebar{display:none}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="site-hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><i class="ti ti-robot"></i> Buckman · AI Marketing Stack</div>
+    <h1>Six agents.<br><span>One connected</span> marketing team.</h1>
+    <p class="subtitle">AI-powered automation across every channel — research, content, CRM, social, analytics, and events — purpose-built for Buckman's Industry 4.0 strategy.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">6</div><div class="lbl">AI agents</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">90+</div><div class="lbl">markets covered</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">24/7</div><div class="lbl">always-on</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">0 min</div><div class="lbl">report turnaround</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── AGENT NAV ── -->
+<nav class="agent-nav">
+  <button class="anav-btn on" onclick="sw(0)"><i class="ti ti-telescope"></i>Research</button>
+  <button class="anav-btn" onclick="sw(1)"><i class="ti ti-writing"></i>Content</button>
+  <button class="anav-btn" onclick="sw(2)"><i class="ti ti-users"></i>CRM & leads</button>
+  <button class="anav-btn" onclick="sw(3)"><i class="ti ti-brand-linkedin"></i>Social</button>
+  <button class="anav-btn" onclick="sw(4)"><i class="ti ti-chart-bar"></i>Analytics</button>
+  <button class="anav-btn" onclick="sw(5)"><i class="ti ti-calendar-event"></i>Webinar & events</button>
+</nav>
+
+<main class="main">
+
+<!-- ── 0: RESEARCH ── -->
+<div class="apanel on" id="p0">
+  <div class="agent-hero">
+    <div class="agent-hero-sidebar">
+      <div class="hero-icon-lg" style="background:#E6F1FB"><i class="ti ti-telescope" style="color:#185FA5"></i></div>
+    </div>
+    <div class="agent-hero-body">
+      <div class="agent-title-row">
+        <h2>Research agent</h2>
+        <span class="status-dot"></span>
+      </div>
+      <p class="agent-desc">Continuously monitors the competitive landscape, industry signals, and market trends across Buckman's verticals — pulp & paper, water treatment, oil & gas, leather, biofuels. Feeds insights directly into content and strategy decisions.</p>
+      <div class="badge-row">
+        <span class="badge" style="background:#E6F1FB;color:#0C447C;border-color:#B5D4F4">Always-on monitoring</span>
+        <span class="badge" style="background:#E6F1FB;color:#0C447C;border-color:#B5D4F4">Buckman verticals</span>
+        <span class="badge" style="background:#EAF3DE;color:#27500A;border-color:#C0DD97">Live</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Task breakdown</div>
+  <ul class="task-list">
+    <li class="task-item">
+      <div class="task-num-col" style="background:#185FA5">01</div>
+      <div class="task-body">
+        <div class="task-title">Daily competitor monitoring</div>
+        <div class="task-desc">Scans Buckman competitor sites (Solenis, Nalco Water, Veolia, ChemTreat) for new product launches, pricing changes, and content updates.</div>
+        <span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Scheduled daily at 06:00 UTC</span>
+      </div>
+    </li>
+    <li class="task-item">
+      <div class="task-num-col" style="background:#185FA5">02</div>
+      <div class="task-body">
+        <div class="task-title">Industry news aggregation</div>
+        <div class="task-desc">Pulls from TAPPI, PaperAge, Water Technology, Hydrocarbon Processing, and relevant LinkedIn groups for sector signals.</div>
+        <span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Continuous RSS + keyword watch</span>
+      </div>
+    </li>
+    <li class="task-item">
+      <div class="task-num-col" style="background:#185FA5">03</div>
+      <div class="task-body">
+        <div class="task-title">Weekly competitive brief</div>
+        <div class="task-desc">Auto-generates a structured brief: top 5 signals, positioning gaps, recommended Buckman response angles. Delivered to Slack #marketing-intel.</div>
+        <span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Every Monday 08:00</span>
+      </div>
+    </li>
+    <li class="task-item">
+      <div class="task-num-col" style="background:#185FA5">04</div>
+      <div class="task-body">
+        <div class="task-title">Urgent threat alert</div>
+        <div class="task-desc">If a competitor publishes content directly targeting Buckman's Ackumen platform or core segments, agent fires an immediate alert within 2 hours.</div>
+        <span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Keyword match above confidence threshold</span>
+      </div>
+    </li>
+    <li class="task-item">
+      <div class="task-num-col" style="background:#185FA5">05</div>
+      <div class="task-body">
+        <div class="task-title">Editorial calendar feed</div>
+        <div class="task-desc">Pushes top research signals as content brief suggestions to the Content agent queue, with audience, angle, and competitive context pre-filled.</div>
+        <span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> After weekly brief generation</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="sl">Tools & integrations</div>
+  <div class="tool-grid">
+    <div class="tool-card"><div class="tool-name">Perplexity AI</div><div class="tool-role">Deep web research with cited sources</div><a class="tool-link" href="https://www.perplexity.ai" target="_blank">perplexity.ai <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Feedly</div><div class="tool-role">RSS aggregation for trade press</div><a class="tool-link" href="https://feedly.com" target="_blank">feedly.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">SEMrush</div><div class="tool-role">Competitor keyword & traffic tracking</div><a class="tool-link" href="https://www.semrush.com" target="_blank">semrush.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Google Alerts</div><div class="tool-role">Free brand + competitor monitoring</div><a class="tool-link" href="https://alerts.google.com" target="_blank">alerts.google.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Slack</div><div class="tool-role">Brief delivery to #marketing-intel</div><a class="tool-link" href="https://slack.com" target="_blank">slack.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Make (Integromat)</div><div class="tool-role">Workflow automation & routing</div><a class="tool-link" href="https://www.make.com" target="_blank">make.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+  </div>
+
+  <div class="sl">KPIs tracked</div>
+  <div class="kpi-row">
+    <div class="kpi-box" style="--accent:#185FA5"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#185FA5;border-radius:3px 3px 0 0"></div><div class="kpi-label">Briefs generated</div><div class="kpi-val">4/mo</div><div class="kpi-note">Weekly cadence</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#185FA5;border-radius:3px 3px 0 0"></div><div class="kpi-label">Signals processed</div><div class="kpi-val">200+</div><div class="kpi-note">Per week</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#185FA5;border-radius:3px 3px 0 0"></div><div class="kpi-label">Alert response time</div><div class="kpi-val">&lt;2 hrs</div><div class="kpi-note">Urgent threats</div></div>
+  </div>
+  <div class="human-box"><i class="ti ti-user-check"></i><p>Human checkpoint: marketer reviews weekly brief and approves which signals become content briefs before the content agent acts.</p></div>
+</div>
+
+<!-- ── 1: CONTENT ── -->
+<div class="apanel" id="p1">
+  <div class="agent-hero">
+    <div class="agent-hero-sidebar">
+      <div class="hero-icon-lg" style="background:#EAF3DE"><i class="ti ti-writing" style="color:#3B6D11"></i></div>
+    </div>
+    <div class="agent-hero-body">
+      <div class="agent-title-row"><h2>Content agent</h2><span class="status-dot"></span></div>
+      <p class="agent-desc">Drafts, schedules, and publishes content across Buckman's channels — blog, white papers, email newsletters — aligned to commercial priorities and Buckman's expert, sustainability-forward brand voice.</p>
+      <div class="badge-row">
+        <span class="badge" style="background:#EAF3DE;color:#27500A;border-color:#C0DD97">Blog</span>
+        <span class="badge" style="background:#EAF3DE;color:#27500A;border-color:#C0DD97">White papers</span>
+        <span class="badge" style="background:#EAF3DE;color:#27500A;border-color:#C0DD97">Email</span>
+        <span class="badge" style="background:#EAF3DE;color:#27500A;border-color:#C0DD97">SEO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Task breakdown</div>
+  <ul class="task-list">
+    <li class="task-item"><div class="task-num-col" style="background:#3B6D11">01</div><div class="task-body"><div class="task-title">Editorial calendar management</div><div class="task-desc">Maintains a rolling 4-week content calendar in Notion/Airtable, auto-populating briefs from the Research agent and aligning to Buckman's product and event schedule.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Every Monday after research brief received</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#3B6D11">02</div><div class="task-body"><div class="task-title">Blog draft generation</div><div class="task-desc">Writes 800–1200 word technical blog posts in Buckman's voice. Uses industry terminology accurately — enzymatic technology, water treatment chemistry, Ackumen platform features.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Approved content brief from marketer</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#3B6D11">03</div><div class="task-body"><div class="task-title">White paper & thought leadership drafts</div><div class="task-desc">Produces structured long-form pieces (2,000–4,000 words) on topics like total cost of water treatment, sustainability benchmarks, digital chemistry integration.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Quarterly strategic content directive</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#3B6D11">04</div><div class="task-body"><div class="task-title">Content repurposing</div><div class="task-desc">Converts each long-form piece into: LinkedIn post, email newsletter snippet, Twitter/X thread, and a short-form summary for the Buckman blog homepage.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> After blog/whitepaper published</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#3B6D11">05</div><div class="task-body"><div class="task-title">SEO optimisation</div><div class="task-desc">Adds meta titles, meta descriptions, H-tag structure, internal links, and target keyword suggestions for every piece. Checks against current Buckman.com rankings.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> At draft completion, before human review</span></div></li>
+  </ul>
+
+  <div class="sl">Tools & integrations</div>
+  <div class="tool-grid">
+    <div class="tool-card"><div class="tool-name">Claude API</div><div class="tool-role">Core draft generation engine</div><a class="tool-link" href="https://www.anthropic.com/api" target="_blank">anthropic.com/api <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">WordPress REST API</div><div class="tool-role">Publish to buckman.com blog</div><a class="tool-link" href="https://developer.wordpress.org/rest-api" target="_blank">developer.wordpress.org <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Airtable</div><div class="tool-role">Editorial calendar & brief tracking</div><a class="tool-link" href="https://airtable.com" target="_blank">airtable.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Surfer SEO</div><div class="tool-role">On-page SEO scoring & keywords</div><a class="tool-link" href="https://surferseo.com" target="_blank">surferseo.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Grammarly API</div><div class="tool-role">Tone and grammar QA layer</div><a class="tool-link" href="https://developer.grammarly.com" target="_blank">developer.grammarly.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">HubSpot CMS</div><div class="tool-role">Landing pages & email content</div><a class="tool-link" href="https://www.hubspot.com/products/cms" target="_blank">hubspot.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+  </div>
+
+  <div class="sl">KPIs tracked</div>
+  <div class="kpi-row">
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#3B6D11;border-radius:3px 3px 0 0"></div><div class="kpi-label">Pieces/month</div><div class="kpi-val">12–16</div><div class="kpi-note">vs 3–4 manual</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#3B6D11;border-radius:3px 3px 0 0"></div><div class="kpi-label">Avg SEO score</div><div class="kpi-val">78/100</div><div class="kpi-note">Surfer target</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#3B6D11;border-radius:3px 3px 0 0"></div><div class="kpi-label">Repurpose ratio</div><div class="kpi-val">1:4</div><div class="kpi-note">1 piece → 4 formats</div></div>
+  </div>
+  <div class="human-box"><i class="ti ti-user-check"></i><p>Human checkpoint: every draft reviewed by marketer or subject-matter expert before publishing. Agent never self-publishes without approval on first run.</p></div>
+</div>
+
+<!-- ── 2: CRM ── -->
+<div class="apanel" id="p2">
+  <div class="agent-hero">
+    <div class="agent-hero-sidebar">
+      <div class="hero-icon-lg" style="background:#FAEEDA"><i class="ti ti-users" style="color:#854F0B"></i></div>
+    </div>
+    <div class="agent-hero-body">
+      <div class="agent-title-row"><h2>CRM & lead agent</h2><span class="status-dot"></span></div>
+      <p class="agent-desc">Automates the entire lead lifecycle: inbound capture → enrichment → scoring → nurture → sales handover. Ensures no high-intent prospect falls through the gap between marketing and sales at Buckman.</p>
+      <div class="badge-row">
+        <span class="badge" style="background:#FAEEDA;color:#633806;border-color:#FAC775">Lead scoring</span>
+        <span class="badge" style="background:#FAEEDA;color:#633806;border-color:#FAC775">CRM enrichment</span>
+        <span class="badge" style="background:#FAEEDA;color:#633806;border-color:#FAC775">Sales handover</span>
+        <span class="badge" style="background:#FAEEDA;color:#633806;border-color:#FAC775">Nurture sequences</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Task breakdown</div>
+  <ul class="task-list">
+    <li class="task-item"><div class="task-num-col" style="background:#BA7517">01</div><div class="task-body"><div class="task-title">Inbound lead capture & deduplication</div><div class="task-desc">Captures every form submission, webinar registration, and resource download. Deduplicates against existing CRM contacts and merges activity history.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Any form submission on buckman.com or HubSpot landing page</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#BA7517">02</div><div class="task-body"><div class="task-title">Firmographic enrichment</div><div class="task-desc">Appends company size, revenue, industry segment, and technology stack to each lead record via enrichment APIs — enabling faster qualification without manual research.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> New lead created in CRM</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#BA7517">03</div><div class="task-body"><div class="task-title">Lead scoring (fit + intent)</div><div class="task-desc">Scores 0–100 combining ICP fit (industry, geography, company size) and behavioural intent (page visits, content downloads, email opens, webinar attendance).</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Continuous — score updates on each new activity</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#BA7517">04</div><div class="task-body"><div class="task-title">Hot lead sales alert</div><div class="task-desc">Leads scoring ≥80 trigger an immediate Slack/Teams alert to the relevant regional sales rep with full context: company, behaviour trail, suggested talk track.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Score crosses 80 threshold</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#BA7517">05</div><div class="task-body"><div class="task-title">Tiered nurture sequences</div><div class="task-desc">Enrols leads into 3-tier email sequences by score: hot (fast-track 3-touch), warm (8-touch over 30 days), cold (re-engagement drip). Content personalised to industry vertical.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Lead scored and tiered</span></div></li>
+  </ul>
+
+  <div class="sl">Tools & integrations</div>
+  <div class="tool-grid">
+    <div class="tool-card"><div class="tool-name">HubSpot CRM</div><div class="tool-role">Central lead & contact database</div><a class="tool-link" href="https://www.hubspot.com/products/crm" target="_blank">hubspot.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Clearbit</div><div class="tool-role">Firmographic enrichment API</div><a class="tool-link" href="https://clearbit.com" target="_blank">clearbit.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Apollo.io</div><div class="tool-role">Contact & company data fallback</div><a class="tool-link" href="https://www.apollo.io" target="_blank">apollo.io <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">HubSpot Workflows</div><div class="tool-role">Nurture sequence automation</div><a class="tool-link" href="https://www.hubspot.com/products/marketing/email" target="_blank">hubspot.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Slack</div><div class="tool-role">Hot lead alerts to sales reps</div><a class="tool-link" href="https://slack.com" target="_blank">slack.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Salesforce</div><div class="tool-role">Enterprise CRM (alternative)</div><a class="tool-link" href="https://www.salesforce.com" target="_blank">salesforce.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+  </div>
+
+  <div class="sl">KPIs tracked</div>
+  <div class="kpi-row">
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#BA7517;border-radius:3px 3px 0 0"></div><div class="kpi-label">Lead-to-MQL rate</div><div class="kpi-val">38%</div><div class="kpi-note">Target benchmark</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#BA7517;border-radius:3px 3px 0 0"></div><div class="kpi-label">Sales alert time</div><div class="kpi-val">&lt;15 min</div><div class="kpi-note">Hot lead response</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#BA7517;border-radius:3px 3px 0 0"></div><div class="kpi-label">Enrichment rate</div><div class="kpi-val">92%</div><div class="kpi-note">Records auto-enriched</div></div>
+  </div>
+  <div class="human-box"><i class="ti ti-user-check"></i><p>Human checkpoint: sales rep reviews alert and accepts/rejects lead qualification. Feedback is logged to improve scoring model over time.</p></div>
+</div>
+
+<!-- ── 3: SOCIAL ── -->
+<div class="apanel" id="p3">
+  <div class="agent-hero">
+    <div class="agent-hero-sidebar">
+      <div class="hero-icon-lg" style="background:#EEEDFE"><i class="ti ti-brand-linkedin" style="color:#534AB7"></i></div>
+    </div>
+    <div class="agent-hero-body">
+      <div class="agent-title-row"><h2>Social media agent</h2><span class="status-dot"></span></div>
+      <p class="agent-desc">Manages Buckman's global social presence across LinkedIn, Twitter/X, and Instagram — scheduling, publishing, monitoring brand mentions, and reporting on engagement. Operates 24/7 across time zones.</p>
+      <div class="badge-row">
+        <span class="badge" style="background:#EEEDFE;color:#3C3489;border-color:#AFA9EC">LinkedIn</span>
+        <span class="badge" style="background:#EEEDFE;color:#3C3489;border-color:#AFA9EC">Twitter/X</span>
+        <span class="badge" style="background:#EEEDFE;color:#3C3489;border-color:#AFA9EC">Instagram</span>
+        <span class="badge" style="background:#EEEDFE;color:#3C3489;border-color:#AFA9EC">YouTube</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Task breakdown</div>
+  <ul class="task-list">
+    <li class="task-item"><div class="task-num-col" style="background:#534AB7">01</div><div class="task-body"><div class="task-title">Content scheduling & publishing</div><div class="task-desc">Publishes 3–5x per week on LinkedIn (primary), 2–3x on Twitter/X, and 1–2x on Instagram. Posts auto-adapted for each platform's format and character limits.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Approved content in Airtable queue reaches publish date</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#534AB7">02</div><div class="task-body"><div class="task-title">Brand mention monitoring</div><div class="task-desc">Tracks @BuckmanChem, #Ackumen, and competitor brand mentions in real time. Surfaces replies needing human response within 30 minutes of detection.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Continuous, 24/7</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#534AB7">03</div><div class="task-body"><div class="task-title">A/B post format testing</div><div class="task-desc">Tests post formats (plain text vs carousel vs image) and reports winning format per content type each month. Auto-shifts the mix toward top performers.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Monthly optimisation cycle</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#534AB7">04</div><div class="task-body"><div class="task-title">Trend & hashtag surfing</div><div class="task-desc">Identifies trending hashtags and conversations in Buckman's industries (water treatment, sustainability, pulp & paper) and drafts timely response posts for marketer approval.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Trending topic confidence threshold met</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#534AB7">05</div><div class="task-body"><div class="task-title">Engagement reporting</div><div class="task-desc">Delivers a weekly social scorecard: reach, impressions, follower growth, top posts, and share-of-voice vs competitors. Slack delivery every Friday 08:00.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Weekly, every Friday</span></div></li>
+  </ul>
+
+  <div class="sl">Tools & integrations</div>
+  <div class="tool-grid">
+    <div class="tool-card"><div class="tool-name">Buffer</div><div class="tool-role">Multi-channel scheduling & publishing</div><a class="tool-link" href="https://buffer.com" target="_blank">buffer.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">LinkedIn API</div><div class="tool-role">Direct publish & analytics access</div><a class="tool-link" href="https://learn.microsoft.com/en-us/linkedin" target="_blank">learn.microsoft.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Hootsuite</div><div class="tool-role">Monitoring, listening & reports</div><a class="tool-link" href="https://hootsuite.com" target="_blank">hootsuite.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Brandwatch</div><div class="tool-role">Social listening & sentiment</div><a class="tool-link" href="https://www.brandwatch.com" target="_blank">brandwatch.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Canva API</div><div class="tool-role">Auto-generate visual post assets</div><a class="tool-link" href="https://www.canva.com/developers" target="_blank">canva.com/developers <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Sprinklr</div><div class="tool-role">Enterprise social management</div><a class="tool-link" href="https://www.sprinklr.com" target="_blank">sprinklr.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+  </div>
+
+  <div class="sl">KPIs tracked</div>
+  <div class="kpi-row">
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#534AB7;border-radius:3px 3px 0 0"></div><div class="kpi-label">LinkedIn reach/mo</div><div class="kpi-val">25K+</div><div class="kpi-note">Target growth rate</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#534AB7;border-radius:3px 3px 0 0"></div><div class="kpi-label">Engagement rate</div><div class="kpi-val">3.2%</div><div class="kpi-note">LinkedIn benchmark</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#534AB7;border-radius:3px 3px 0 0"></div><div class="kpi-label">Response time</div><div class="kpi-val">&lt;30 min</div><div class="kpi-note">Brand mentions</div></div>
+  </div>
+  <div class="human-box"><i class="ti ti-user-check"></i><p>Human checkpoint: marketer approves trending topic response posts before publish. Scheduled evergreen content can auto-publish after initial tone approval.</p></div>
+</div>
+
+<!-- ── 4: ANALYTICS ── -->
+<div class="apanel" id="p4">
+  <div class="agent-hero">
+    <div class="agent-hero-sidebar">
+      <div class="hero-icon-lg" style="background:#E1F5EE"><i class="ti ti-chart-bar" style="color:#0F6E56"></i></div>
+    </div>
+    <div class="agent-hero-body">
+      <div class="agent-title-row"><h2>Analytics agent</h2><span class="status-dot"></span></div>
+      <p class="agent-desc">Aggregates data across all channels — web, social, email, events — into a unified dashboard. Auto-generates reports, surfaces anomalies, tracks ROI, and translates data into actionable recommendations.</p>
+      <div class="badge-row">
+        <span class="badge" style="background:#E1F5EE;color:#085041;border-color:#9FE1CB">Unified dashboard</span>
+        <span class="badge" style="background:#E1F5EE;color:#085041;border-color:#9FE1CB">Auto-reports</span>
+        <span class="badge" style="background:#E1F5EE;color:#085041;border-color:#9FE1CB">Anomaly detection</span>
+        <span class="badge" style="background:#E1F5EE;color:#085041;border-color:#9FE1CB">ROI attribution</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Task breakdown</div>
+  <ul class="task-list">
+    <li class="task-item"><div class="task-num-col" style="background:#0F6E56">01</div><div class="task-body"><div class="task-title">Unified performance dashboard</div><div class="task-desc">Pulls web analytics, social metrics, email performance, and CRM pipeline data into one live Looker Studio or Databox dashboard — accessible to the whole marketing team.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Daily data refresh at 07:00 UTC</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#0F6E56">02</div><div class="task-body"><div class="task-title">Monday morning performance brief</div><div class="task-desc">Auto-generates a 1-page narrative report: week-over-week deltas on all KPIs, top-performing content, lead volume trend, and 3 recommended actions. Slack + email delivery.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Every Monday 07:30</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#0F6E56">03</div><div class="task-body"><div class="task-title">Anomaly detection & alerting</div><div class="task-desc">Detects unusual patterns — traffic spike, conversion rate drop, email deliverability issue — and fires an alert within 1 hour with likely root cause and suggested fix.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Metric deviates &gt;20% from 7-day baseline</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#0F6E56">04</div><div class="task-body"><div class="task-title">Content ROI attribution</div><div class="task-desc">Tags every lead and opportunity to the exact content piece and channel that first touched them. Produces monthly attribution report showing which content drives pipeline.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Monthly, auto-generated</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#0F6E56">05</div><div class="task-body"><div class="task-title">Quarterly board summary</div><div class="task-desc">Produces a board-ready PDF with narrative commentary, key metrics, YoY comparisons, and strategic recommendations — formatted for Buckman's executive audience.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> End of each quarter</span></div></li>
+  </ul>
+
+  <div class="sl">Tools & integrations</div>
+  <div class="tool-grid">
+    <div class="tool-card"><div class="tool-name">Google Analytics 4</div><div class="tool-role">Website traffic & behaviour</div><a class="tool-link" href="https://analytics.google.com" target="_blank">analytics.google.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Looker Studio</div><div class="tool-role">Unified live dashboard builder</div><a class="tool-link" href="https://lookerstudio.google.com" target="_blank">lookerstudio.google.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">HubSpot Reports</div><div class="tool-role">CRM pipeline & lead analytics</div><a class="tool-link" href="https://www.hubspot.com/products/reporting" target="_blank">hubspot.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Databox</div><div class="tool-role">KPI dashboards & anomaly alerts</div><a class="tool-link" href="https://databox.com" target="_blank">databox.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Google Search Console</div><div class="tool-role">SEO performance & indexing</div><a class="tool-link" href="https://search.google.com/search-console" target="_blank">search.google.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">n8n</div><div class="tool-role">Open-source automation & data routing</div><a class="tool-link" href="https://n8n.io" target="_blank">n8n.io <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+  </div>
+
+  <div class="sl">KPIs tracked</div>
+  <div class="kpi-row">
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#0F6E56;border-radius:3px 3px 0 0"></div><div class="kpi-label">Data sources unified</div><div class="kpi-val">8+</div><div class="kpi-note">Web, social, CRM, email</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#0F6E56;border-radius:3px 3px 0 0"></div><div class="kpi-label">Report turnaround</div><div class="kpi-val">0 min</div><div class="kpi-note">vs 4 hrs manual</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#0F6E56;border-radius:3px 3px 0 0"></div><div class="kpi-label">Alert accuracy</div><div class="kpi-val">91%</div><div class="kpi-note">True positive rate</div></div>
+  </div>
+  <div class="human-box"><i class="ti ti-user-check"></i><p>Human checkpoint: marketer adds strategic context and commentary to auto-generated quarterly board reports before sending to leadership.</p></div>
+</div>
+
+<!-- ── 5: WEBINAR ── -->
+<div class="apanel" id="p5">
+  <div class="agent-hero">
+    <div class="agent-hero-sidebar">
+      <div class="hero-icon-lg" style="background:#FAECE7"><i class="ti ti-calendar-event" style="color:#993C1D"></i></div>
+    </div>
+    <div class="agent-hero-body">
+      <div class="agent-title-row"><h2>Webinar & event agent</h2><span class="status-dot"></span></div>
+      <p class="agent-desc">Manages the full lifecycle of Buckman's digital webinars — from registration page creation through to post-event lead nurture and sales handover. Maps directly to Buckman's existing webinar programme.</p>
+      <div class="badge-row">
+        <span class="badge" style="background:#FAECE7;color:#712B13;border-color:#F5C4B3">Registration</span>
+        <span class="badge" style="background:#FAECE7;color:#712B13;border-color:#F5C4B3">Reminders</span>
+        <span class="badge" style="background:#FAECE7;color:#712B13;border-color:#F5C4B3">Lead capture</span>
+        <span class="badge" style="background:#FAECE7;color:#712B13;border-color:#F5C4B3">Post-event nurture</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Task breakdown</div>
+  <ul class="task-list">
+    <li class="task-item"><div class="task-num-col" style="background:#993C1D">01</div><div class="task-body"><div class="task-title">Registration page creation</div><div class="task-desc">Generates optimised registration landing pages for each Buckman webinar — headline, speaker bio, agenda, and form — consistent with buckman.com brand guidelines and hosted on HubSpot.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> New webinar added to Buckman events calendar</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#993C1D">02</div><div class="task-body"><div class="task-title">Multi-touch reminder sequence</div><div class="task-desc">Sends automated email reminders at T-7 days, T-1 day, T-1 hour, and a replay link within 24 hours post-event. Subject lines A/B tested per segment.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Registration confirmed</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#993C1D">03</div><div class="task-body"><div class="task-title">Attendee pre-qualification</div><div class="task-desc">Scores registrants before the webinar using CRM data and enrichment — so sales reps know which attendees to prioritise for live engagement and follow-up.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> 48 hours before event date</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#993C1D">04</div><div class="task-body"><div class="task-title">Live Q&A capture & summarisation</div><div class="task-desc">Captures questions submitted during the webinar, clusters them by theme, and surfaces a post-event summary. Top questions become FAQ blog content.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Webinar platform webhook on event end</span></div></li>
+    <li class="task-item"><div class="task-num-col" style="background:#993C1D">05</div><div class="task-body"><div class="task-title">Post-event nurture & handover</div><div class="task-desc">Enrols attendees in a 3-touch post-event sequence. High-scoring attendees auto-flagged to sales within 2 hours. Non-attendees receive a personalised replay email.</div><span class="task-trigger"><i class="ti ti-clock" style="font-size:10px"></i> Within 1 hour of event end</span></div></li>
+  </ul>
+
+  <div class="sl">Tools & integrations</div>
+  <div class="tool-grid">
+    <div class="tool-card"><div class="tool-name">ON24</div><div class="tool-role">Webinar hosting platform (Buckman-used)</div><a class="tool-link" href="https://www.on24.com" target="_blank">on24.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Zoom Webinars</div><div class="tool-role">Alternative webinar platform</div><a class="tool-link" href="https://zoom.us/webinar" target="_blank">zoom.us/webinar <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">HubSpot Forms</div><div class="tool-role">Registration capture & workflows</div><a class="tool-link" href="https://www.hubspot.com/products/marketing/forms" target="_blank">hubspot.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Zapier</div><div class="tool-role">Platform webhook connections</div><a class="tool-link" href="https://zapier.com" target="_blank">zapier.com <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Otter.ai</div><div class="tool-role">Q&A transcription & summarisation</div><a class="tool-link" href="https://otter.ai" target="_blank">otter.ai <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+    <div class="tool-card"><div class="tool-name">Luma</div><div class="tool-role">Event pages & registration alternative</div><a class="tool-link" href="https://lu.ma" target="_blank">lu.ma <i class="ti ti-external-link" style="font-size:10px"></i></a></div>
+  </div>
+
+  <div class="sl">KPIs tracked</div>
+  <div class="kpi-row">
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#993C1D;border-radius:3px 3px 0 0"></div><div class="kpi-label">Reg → attend rate</div><div class="kpi-val">42%</div><div class="kpi-note">Industry avg: 36%</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#993C1D;border-radius:3px 3px 0 0"></div><div class="kpi-label">Post-event MQLs</div><div class="kpi-val">18–25</div><div class="kpi-note">Per webinar</div></div>
+    <div class="kpi-box"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:#993C1D;border-radius:3px 3px 0 0"></div><div class="kpi-label">Sales handover time</div><div class="kpi-val">&lt;2 hrs</div><div class="kpi-note">Post-event</div></div>
+  </div>
+  <div class="human-box"><i class="ti ti-user-check"></i><p>Human checkpoint: marketer reviews the post-event lead list and approves the sales handover package before it's sent to regional reps.</p></div>
+</div>
+
+</main>
+
+<script>
+function sw(i){
+  document.querySelectorAll('.anav-btn').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('.apanel').forEach((p,j)=>p.classList.toggle('on',j===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
